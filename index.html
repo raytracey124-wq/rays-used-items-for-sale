@@ -101,7 +101,7 @@
             <h1>Ray's new and used items<br>for sale</h1>
         <p class="standfirst">New and lightly used gear, priced below retail. Everything can be seen in person before you buy.</p>
     <ul class="terms">
-            <li>Pickup in New York City, New York</li>
+            <li>Pickup in New York City, Upper Manhattan</li>
       <li>Cash, Zelle, or Venmo</li>
       <li>Smoke-free, pet-free home</li>
     </ul>
@@ -129,35 +129,244 @@
    photos  filenames inside the images folder; first one shows large
    sold    true once it's gone (stays listed, marked sold)
 ------------------------------------------------------------------ */
-const ITEMS = [  {
-    name: "Beats Studio Pro headphones",
-    price: "$225",
-    note: "New, sealed in the original box",
-    blurb: "Apple's over-ear Beats Studio Pro, still boxed and never opened. Selling because I don't need a second pair. Retail is $349.99, so this is a real discount on an unopened unit.",
-    specs: [
-      "Active noise cancelling with a transparency mode",
-      "USB-C lossless audio plus Bluetooth",
-      "Personalized spatial audio with head tracking",
-      "Up to 40 hours battery, around 24 with ANC on",
-      "Works with both iPhone and Android"
+const ITEMS = [
+  {
+    "name": "Apple Watch Ultra 49mm Titanium — GPS + Cellular",
+    "price": "$300",
+    "note": "100% battery health",
+    "blurb": "Apple Watch Ultra with the titanium case and Yellow Ocean Band. Battery health is still 100%. Comes with the watch and band only — the charging cable is not included.",
+    "specs": [
+      "49mm titanium case",
+      "GPS + Cellular",
+      "Yellow Ocean Band (one size)",
+      "Battery health 100%",
+      "Watch and band only — no charger"
     ],
-    photos: [],
-    sold: false
+    "photos": [
+      "images/ultra-battery.jpg",
+      "images/ultra-box.jpg"
+    ],
+    "sold": false
   },
   {
-    name: "Samsonite hardside carry-on spinner",
-    price: "$95.82",
-    note: "New, never used — original receipt included",
-    blurb: "Black ribbed hardside carry-on, bought at the Samsonite outlet in Orlando and never taken on a trip. The protective plastic is still on the handles and the wheels are unmarked. Receipt comes with it.",
-    specs: [
+    "name": "Apple Watch Series 9 45mm — Graphite Stainless Steel, Cellular",
+    "price": "$230",
+    "note": "Includes a brand-new extra band",
+    "blurb": "Series 9 in graphite stainless steel with cellular. Battery health is 88% (shown in the photo). Comes with a new, unworn band in addition to the black sport band.",
+    "specs": [
+      "45mm graphite stainless steel case",
+      "GPS + Cellular",
+      "Battery health 88%",
+      "Includes a new extra band"
+    ],
+    "photos": [
+      "images/series9-watch-band.jpg",
+      "images/series9-battery.jpg"
+    ],
+    "sold": false
+  },
+  {
+    "name": "Samsung 55\" Crystal UHD U7900F 4K Smart TV (2025)",
+    "price": "$220",
+    "note": "2025 model",
+    "blurb": "Samsung's 2025 55-inch Crystal UHD 4K smart TV with the built-in Tizen streaming apps.",
+    "specs": [
+      "55-inch 4K UHD",
+      "Crystal Processor 4K",
+      "Smart TV with built-in streaming apps",
+      "HDR support"
+    ],
+    "photos": [
+      "images/tv-box.jpg",
+      "images/tv-stock.jpg"
+    ],
+    "sold": false
+  },
+  {
+    "name": "HP Z2 Small Form Factor G4 Workstation",
+    "price": "$225",
+    "note": "Like new — includes NVIDIA P620",
+    "blurb": "Compact HP Z2 G4 workstation in like-new condition, with an NVIDIA Quadro P620 graphics card installed.",
+    "specs": [
+      "HP Z2 SFF G4 workstation",
+      "NVIDIA Quadro P620 graphics card included",
+      "Small form factor case",
+      "Like-new condition"
+    ],
+    "photos": [
+      "images/hp-z2-front.jpg",
+      "images/hp-z2-top.jpg",
+      "images/hp-z2-side.jpg"
+    ],
+    "sold": false
+  },
+  {
+    "name": "Samsonite hardside carry-on spinner",
+    "price": "$90",
+    "note": "New, never used — original receipt included",
+    "blurb": "Black ribbed hardside carry-on, bought at the Samsonite outlet in Orlando and never taken on a trip. The protective plastic is still on the handles and the wheels are unmarked. Receipt comes with it.",
+    "specs": [
       "Four-wheel spinner, rolls upright in any direction",
       "Built-in TSA-approved combination lock (TSA007)",
       "USB charging port on the exterior shell",
       "Split interior with mesh zip pockets and a garment divider",
       "Carry-on size for weekend trips and overhead bins"
     ],
-    photos: ["images/samsonite-front.jpg","images/samsonite-back.jpg","images/samsonite-lock.jpg"],
-    sold: false
+    "photos": [
+      "images/samsonite-front.jpg",
+      "images/samsonite-back.jpg",
+      "images/samsonite-lock.jpg"
+    ],
+    "sold": false
+  },
+  {
+    "name": "MacBook Pro 14\" M3 Pro — 18GB / 1TB",
+    "price": "$1,400",
+    "note": "Like new, 100% battery health",
+    "blurb": "Apple MacBook Pro 14-inch with the M3 Pro chip. Opened but barely used — only a handful of battery cycles and battery health still at 100%.",
+    "specs": [
+      "Apple M3 Pro chip",
+      "18GB unified memory",
+      "1TB SSD",
+      "14-inch Liquid Retina XDR display",
+      "Battery health 100%, very low cycle count"
+    ],
+    "photos": [],
+    "sold": false
+  },
+  {
+    "name": "Apple iPhone Duo 1TB — Night Sky",
+    "price": "$3,700",
+    "note": "New, factory sealed, unlocked",
+    "blurb": "Brand-new iPhone Duo in Night Sky, still factory sealed. Unlocked, so it works with any carrier.",
+    "specs": [
+      "1TB storage",
+      "Night Sky",
+      "Factory unlocked",
+      "Sealed in the original box"
+    ],
+    "photos": [],
+    "sold": false
+  },
+  {
+    "name": "Apple iPhone 15 Pro Max 512GB — Blue Titanium",
+    "price": "$700",
+    "note": "Unlocked, 98% battery health",
+    "blurb": "iPhone 15 Pro Max in Blue Titanium, unlocked for any carrier, with the battery still at 98% health.",
+    "specs": [
+      "512GB storage",
+      "Blue Titanium",
+      "Factory unlocked",
+      "Battery health 98%"
+    ],
+    "photos": [],
+    "sold": false
+  },
+  {
+    "name": "Apple AirPods Max (1st Gen, Lightning)",
+    "price": "$225",
+    "note": "Slightly used",
+    "blurb": "Over-ear AirPods Max, first generation with the Lightning port. Lightly used, and the included cable has never been used.",
+    "specs": [
+      "Active noise cancellation and transparency mode",
+      "Spatial audio",
+      "Lightning charging",
+      "Cable included, never used"
+    ],
+    "photos": [],
+    "sold": false
+  },
+  {
+    "name": "Apple AirPods (3rd generation) with MagSafe Case",
+    "price": "$100",
+    "note": "New in the box",
+    "blurb": "Third-generation AirPods with the MagSafe charging case, new in the box.",
+    "specs": [
+      "Spatial audio with head tracking",
+      "MagSafe / wireless / Lightning charging case",
+      "Sweat and water resistant"
+    ],
+    "photos": [],
+    "sold": false
+  },
+  {
+    "name": "Apple Pencil (2nd Generation)",
+    "price": "$80",
+    "note": "Genuine Apple, original box",
+    "blurb": "Genuine Apple Pencil 2nd generation in its original box. Pairs and charges magnetically on compatible iPads.",
+    "specs": [
+      "Magnetic pairing and charging",
+      "Double-tap to switch tools",
+      "Original Apple box"
+    ],
+    "photos": [],
+    "sold": false
+  },
+  {
+    "name": "New high-performance Windows desktop computer",
+    "price": "$725",
+    "note": "New",
+    "blurb": "A new, high-performance Windows desktop tower. Ask me for the full spec sheet.",
+    "specs": [
+      "Windows desktop tower",
+      "New condition"
+    ],
+    "photos": [],
+    "sold": false
+  },
+  {
+    "name": "Jabra Engage 65 wireless headset",
+    "price": "$80",
+    "note": "New in the box",
+    "blurb": "Professional wireless headset with its base station, new in the box.",
+    "specs": [
+      "DECT wireless with base",
+      "Noise-cancelling microphone",
+      "Long range for office use"
+    ],
+    "photos": [],
+    "sold": false
+  },
+  {
+    "name": "Logitech C930e webcam",
+    "price": "$40",
+    "note": "New in the box",
+    "blurb": "Logitech's business webcam, new in the box.",
+    "specs": [
+      "1080p HD video",
+      "Wide 90° field of view",
+      "USB plug-and-play"
+    ],
+    "photos": [],
+    "sold": false
+  },
+  {
+    "name": "Lenovo ThinkPad Thunderbolt 3 Dock (03X7133) + AC adapter",
+    "price": "$50",
+    "note": "Fits ThinkPad T470, T480, T570",
+    "blurb": "Lenovo Thunderbolt 3 docking station with its AC adapter, compatible with the ThinkPad T470, T480 and T570.",
+    "specs": [
+      "Part number 03X7133",
+      "Thunderbolt 3 connection",
+      "AC adapter included"
+    ],
+    "photos": [],
+    "sold": false
+  },
+  {
+    "name": "Beats Studio Pro headphones",
+    "price": "$225",
+    "note": "New, sealed in the original box",
+    "blurb": "Apple's over-ear Beats Studio Pro, still boxed and never opened. Selling because I don't need a second pair. Retail is $349.99, so this is a real discount on an unopened unit.",
+    "specs": [
+      "Active noise cancelling with a transparency mode",
+      "USB-C lossless audio plus Bluetooth",
+      "Personalized spatial audio with head tracking",
+      "Up to 40 hours battery, around 24 with ANC on",
+      "Works with both iPhone and Android"
+    ],
+    "photos": [],
+    "sold": false
   }
 ];
 
